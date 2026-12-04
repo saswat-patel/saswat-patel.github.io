@@ -75,7 +75,7 @@
   <p class="meta">Bhubaneswar, Odisha · PGDM, IMI Bhubaneswar · BBA (Marketing), XIM University</p>
   <div class="btns">
     <a class="btn primary" href="Saswat_Patel_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-    <a class="btn" href="mailto:patel.saswat02@gmail.com">Email</a>
+    <a class="btn" id="emailBtn" href="mailto:patel.saswat02@gmail.com" title="Click to copy the address and open your mail app">patel.saswat02@gmail.com</a>
     <a class="btn" href="https://www.linkedin.com/in/saswat-patel" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </header>
@@ -210,6 +210,13 @@ const PROFILE = {
   const svg=document.getElementById("graph"), panel=document.getElementById("panel");
   const gE=el("g"), gN=el("g"); svg.append(gE,gN);
   document.getElementById("yr").textContent=new Date().getFullYear();
+
+  // Email button: always shows the address; a click copies it and opens the mail app if one is set up.
+  const eb=document.getElementById("emailBtn"), addr=eb.textContent;
+  eb.addEventListener("click",()=>{
+    const done=()=>{eb.textContent="Copied: "+addr; setTimeout(()=>{eb.textContent=addr;},2500);};
+    try{ navigator.clipboard.writeText(addr).then(done,()=>{}); }catch(e){}
+  });
 
   function el(t,a){const e=document.createElementNS(NS,t); if(a) for(const k in a) e.setAttribute(k,a[k]); return e;}
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
