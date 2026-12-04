@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saswat Patel | Business Development, Cloud and IT Infrastructure</title>
+<meta name="description" content="Saswat Patel: business development professional in cloud and IT infrastructure sales to government departments and PSUs in Odisha. Interactive profile and CV.">
+<style>
+  :root{
+    --ink:#16212e; --muted:#5b6878; --line:#d9dfe7; --bg:#f6f8fb; --card:#ffffff;
+    --accent:#1f4e79; --accent-soft:#e3edf7;
+    --c-exp:#1f4e79; --c-int:#2a7f86; --c-res:#7a4fa3; --c-edu:#b0622a;
+    --c-ski:#3d7a3d; --c-cer:#a8324a; --c-ach:#b8891a; --c-act:#55607a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.5}
+  a{color:var(--accent)}
+  header{max-width:1180px;margin:0 auto;padding:34px 22px 10px}
+  h1{margin:0;font-size:clamp(28px,4.4vw,42px);letter-spacing:.01em}
+  .tag{margin:6px 0 0;font-size:clamp(15px,1.9vw,18px);color:var(--muted);max-width:760px}
+  .meta{margin:10px 0 0;color:var(--muted);font-size:14.5px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+  .btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);
+       text-decoration:none;font-weight:600;font-size:14.5px;background:var(--card);color:var(--accent);cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:focus-visible,.node:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+  main{max-width:1180px;margin:0 auto;padding:14px 22px 40px}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:stretch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+  #graphCard{display:flex;flex-direction:column;overflow:hidden}
+  #graph{display:block;width:100%;flex:1;min-height:640px;touch-action:none;user-select:none;-webkit-user-select:none}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px 0}
+  .hint{font-size:13px;color:var(--muted)}
+  .toolbar .btn{padding:6px 11px;font-size:13px;white-space:nowrap}
+  .edge{stroke:#b9c3cf;stroke-width:1.4}
+  .edge.cross{stroke:#9aa7b6;stroke-dasharray:4 4;stroke-width:1.1}
+  .node{cursor:pointer}
+  .node circle{stroke:#fff;stroke-width:2.5;transition:r .15s}
+  .node.sel circle{stroke:var(--ink);stroke-width:3}
+  .node text{font-size:12px;fill:var(--ink);text-anchor:middle;pointer-events:none;
+             paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+  .node.hub text,.node.root text{font-weight:700;font-size:13px}
+  .node.root text.in{fill:#fff;stroke:none;font-size:14px}
+  .node .plus{fill:#fff;stroke:none;font-size:15px;font-weight:700;dominant-baseline:central}
+  #panel{padding:20px 20px 22px;overflow:auto;max-height:720px}
+  #panel .kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin:0 0 4px}
+  #panel h2{margin:0 0 4px;font-size:20px;line-height:1.25}
+  #panel .sub{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  #panel ul{margin:0;padding-left:19px}
+  #panel li{margin:0 0 8px;font-size:14.8px}
+  #panel p{font-size:14.8px;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .chip{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  footer{max-width:1180px;margin:0 auto;padding:0 22px 30px;color:var(--muted);font-size:13px}
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr}
+    #graph{min-height:560px}
+    #panel{max-height:none}
+  }
+  @media (max-width:600px){
+    #toggleAll{display:none}
+    .node text{font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){.node circle{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Saswat Patel</h1>
+  <p class="tag">Business development professional in cloud and IT infrastructure, selling to government departments and PSUs in Odisha.</p>
+  <p class="meta">Bhubaneswar, Odisha · PGDM, IMI Bhubaneswar · BBA (Marketing), XIM University</p>
+  <div class="btns">
+    <a class="btn primary" href="Saswat_Patel_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+    <a class="btn" href="mailto:patel.saswat02@gmail.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/saswat-patel" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="card" id="graphCard">
+      <div class="toolbar">
+        <span class="hint">Click a coloured circle to open that part of my profile. Click my name to go back.</span>
+        <button class="btn" id="toggleAll" type="button">Expand all</button>
+      </div>
+      <svg id="graph" role="group" aria-label="Interactive network of Saswat Patel's profile"></svg>
+    </div>
+    <aside class="card" id="panel" aria-live="polite"></aside>
+  </div>
+</main>
+
+<footer>© <span id="yr"></span> Saswat Patel</footer>
+
+<script>
+/* =====================================================================
+   PROFILE DATA: edit the text here to update the page.
+   Each group is one coloured circle; each item is a circle that opens
+   from it.  "label" is the short text under the circle (keep it short).
+   "links" joins an item to items in other groups (use their id).
+   ===================================================================== */
+const PROFILE = {
+  name: "Saswat Patel",
+  summary: [
+    "Business development professional with over 18 months of field and tender-based sales experience in cloud and IT infrastructure, selling to government departments and PSUs in Odisha.",
+    "Managed 60+ bids, 20+ of which reached the final proposal stage, alongside 22–25 customer visits a month.",
+    "Seeking a customer-facing business development role in cloud and software."
+  ],
+  groups: [
+    { id:"exp", label:"Experience", color:"var(--c-exp)", items:[
+      { id:"cyfuture", label:"Cyfuture India", title:"Business Development Specialist",
+        sub:"Cyfuture India Pvt. Ltd., Bhubaneswar · May 2025 – Present",
+        points:[
+          "Pitch cloud servers, storage, backup/DR and GPU cloud to government departments and PSUs across Odisha, building each proposal around the department's existing IT setup and actual requirement.",
+          "Review 60+ government RFPs and GeM tenders for eligibility, technical specifications, commercial terms and compliance, and manage the bid submissions, about Rs 5 crore in combined value.",
+          "Track every submission and work with head office to resolve any deviation the customer raises; 20+ bids worth over Rs 2 crore were shortlisted for the final proposal stage.",
+          "Make 22–25 field visits a month to understand IT requirements and identify cloud and infrastructure opportunities.",
+          "Built a contact network across 12 public-sector organisations in Odisha.",
+          "Prepare pre-bid queries, track tender updates and coordinate documents with internal teams for compliant bid submissions.",
+          "Explore consortium and subcontracting partnerships with Odisha-based companies; log and follow up open leads in the in-house CRM."
+        ], links:["s-sales","s-domain"] }
+    ]},
+    { id:"int", label:"Internships", color:"var(--c-int)", items:[
+      { id:"gt-mkt", label:"Marketing Intern", title:"Marketing Intern",
+        sub:"Grant Thornton Bharat LLP, Bhubaneswar · Apr 2024 – Jun 2024",
+        points:[
+          "Synthesised qualitative research under the Business Excellence Program to support the drafting of Odisha Mining Corporation's (OMC) purpose, vision, mission and values (PVMV) statements.",
+          "Built dashboards for employee and customer perception surveys (250+ respondents each) and presented the findings to senior management using the EFQM framework.",
+          "Benchmarked OMC against competitors by evaluating 10+ PVMV documents.",
+          "Gathered PVMV awareness responses from 40+ senior officials and 100+ supervisors and managers; only 45% of senior officials could explain the statements, revealing an awareness gap across levels.",
+          "Ran sentiment analysis on 250+ customer comments on social media; 86.7% were positive towards OMC."
+        ], links:["sip","c-bci","c-lss"] },
+      { id:"gt-mgmt", label:"Management Intern", title:"Management Intern (Live Project)",
+        sub:"Grant Thornton Bharat LLP, Bhubaneswar · Jan 2024 – Mar 2024",
+        points:[
+          "Evaluated the competitive landscape of the mining industry and identified the key metrics for improving the client's market positioning.",
+          "Ran SWOT, PESTEL and financial analysis for the client, benchmarking it against 6+ competitors and reviewing 10+ financial and CSR reports from the previous three years."
+        ], links:["gt-mkt"] },
+      { id:"outlook", label:"Sales Intern", title:"Sales Intern (Live Project)",
+        sub:"The Outlook Group, Bhubaneswar · Aug 2023 – Oct 2023",
+        points:[
+          "Researched prospects and matched each to the most suitable Outlook magazine subscription.",
+          "Made 120+ cold calls and follow-ups at a 10% conversion rate (about 12 customers), meeting the Rs 10,000 sales target within two months.",
+          "Contributed 10+ ideas in team brainstorming sessions."
+        ], links:["s-sales"] }
+    ]},
+    { id:"res", label:"Research", color:"var(--c-res)", items:[
+      { id:"capstone", label:"Capstone", title:"Impact of 'Webrooming' on 'Revenge Buying' in the Apparel Industry",
+        sub:"Capstone, IMI Bhubaneswar · Mar 2025",
+        points:[
+          "Studied how webrooming (researching online, then buying in-store) leads to revenge buying in apparel, using two models: consumer expectations and in-store experience, and emotional and psychological reactions.",
+          "Collected 250 survey responses, applied bootstrap resampling (500 observations) and ran ordinal logistic regression in SPSS (Nagelkerke R² 0.346 and 0.368).",
+          "Found that smart-shopping perception, in-store staffing disappointment, hedonic motivation, product-evaluation difficulty and distrust of online returns drive revenge buying; recommended that retailers keep online and in-store experiences consistent and improve in-store service."
+        ], links:["pgdm","s-tools"] },
+      { id:"sip", label:"Summer Project", title:"Differentiating a Mining Company from Competitors through PVMV Analysis",
+        sub:"Summer Internship Project · Aug 2024",
+        points:[
+          "Studied how companies express their purpose, vision, mission and values (PVMV), in support of the Business Excellence Program that Grant Thornton was running for Odisha Mining Corporation (OMC).",
+          "Compared the PVMV statements of the top 50 companies each from the Fortune 500 and the NSE 100, and analysed focus-group data from two groups of 20–25 senior executives, using KH Coder, co-occurrence networks and Jaccard coefficients.",
+          "Identified a 'Customer–Health–Training' theme for OMC's Purpose; operational excellence, optimised solution delivery and greener energy for its Vision; and socio-economic development for its Mission. Recommended Integrity, Sustainability, Innovation, Teamwork and Transparency as its top five values."
+        ], links:["a-sip","pgdm"] }
+    ]},
+    { id:"edu", label:"Education", color:"var(--c-edu)", items:[
+      { id:"pgdm", label:"PGDM · IMI", title:"PGDM", sub:"International Management Institute (IMI), Bhubaneswar · 2023–2025",
+        points:["8.54 CGPA (88.32%)"], links:["a-rank"] },
+      { id:"bba", label:"BBA · XIM", title:"BBA (Marketing)", sub:"XIM University, Bhubaneswar · 2020–2023",
+        points:["9.06 CGPA (85.6%)"] },
+      { id:"school", label:"School (CBSE)", title:"Class XII and Class X (CBSE)", sub:"Seven Hills Residential School",
+        points:["Class XII, 2019–2020: 90.4%","Class X, 2017–2018: 93.4%"] }
+    ]},
+    { id:"ski", label:"Skills", color:"var(--c-ski)", items:[
+      { id:"s-sales", label:"Sales", title:"Sales", sub:"",
+        chips:["Business Development","Field Sales","Lead and Pipeline Management","Key Account Management","Stakeholder Management","Tender and RFP Management","Bid and Proposal Coordination","Market Research and Intelligence"] },
+      { id:"s-domain", label:"Domain", title:"Domain", sub:"",
+        chips:["Cloud and IT Infrastructure Sales","Government Sales (GeM)","Cloud Servers","Storage","Backup/DR","GPU Cloud"] },
+      { id:"s-tools", label:"Tools", title:"Tools", sub:"",
+        chips:["In-house CRM and ERP","Advanced Excel","PowerPoint","Power BI","Tableau","SPSS","KH Coder"] },
+      { id:"s-lang", label:"Languages", title:"Languages", sub:"All fluent",
+        chips:["English","Hindi","Odia"] }
+    ]},
+    { id:"cer", label:"Certifications", color:"var(--c-cer)", items:[
+      { id:"c-lss", label:"Six Sigma GB", title:"Lean Six Sigma Green Belt", sub:"Grant Thornton Bharat LLP · 2024" },
+      { id:"c-bci", label:"Consulting", title:"Business Consulting and Innovation", sub:"Grant Thornton Bharat LLP · 2024" },
+      { id:"c-viz", label:"Data Viz", title:"Data Visualization and Dashboards with Excel and Cognos", sub:"2024", links:["s-tools"] }
+    ]},
+    { id:"ach", label:"Achievements", color:"var(--c-ach)", items:[
+      { id:"a-sip", label:"2nd, Best SIP", title:"2nd place, Overall Best Summer Internship Project", sub:"SIP competition, PGDM, IMI Bhubaneswar" },
+      { id:"a-rank", label:"5th, PGDM rank", title:"Ranked 5th in the PGDM programme", sub:"Overall academic ranking, IMI Bhubaneswar" }
+    ]},
+    { id:"act", label:"Beyond work", color:"var(--c-act)", items:[
+      { id:"x-brand", label:"Branding", title:"Senior Member, Branding and Admissions Committee", sub:"IMI Bhubaneswar",
+        points:[
+          "Produced 10+ reels (2,500+ views each on average) and grew Instagram engagement by 25%.",
+          "Organised a Rs 30,000 flash mob (60+ participants, 20% rise in applications) and a blood donation camp (170+ bags)."
+        ], links:["pgdm"] },
+      { id:"x-vish", label:"Vishleshan", title:"Senior Member, Vishleshan Club", sub:"IMI Bhubaneswar",
+        points:["Organised 5 industry sessions (PwC, Future Generali, Tata Sky) and published 5 issues of the DATAVERSE magazine."], links:["pgdm"] },
+      { id:"x-int", label:"Interests", title:"Interests", sub:"",
+        chips:["Consumer technology","AI","Sustainability","Gym","Steel tongue drum"] }
+    ]}
+  ]
+};
+/* ======================= end of editable data ======================= */
+
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const svg=document.getElementById("graph"), panel=document.getElementById("panel");
+  const gE=el("g"), gN=el("g"); svg.append(gE,gN);
+  document.getElementById("yr").textContent=new Date().getFullYear();
+
+  function el(t,a){const e=document.createElementNS(NS,t); if(a) for(const k in a) e.setAttribute(k,a[k]); return e;}
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+  let W=800,H=620;
+  function small(){return W<600;}
+  const nodes=[], byId={}, open=new Set(); let selected=null;
+
+  const root={id:"root",kind:"root",label:PROFILE.name,r:44,color:"var(--accent)",x:0,y:0,vx:0,vy:0,fixed:true};
+  nodes.push(root); byId.root=root;
+  PROFILE.groups.forEach((g,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/PROFILE.groups.length;
+    const h={id:g.id,kind:"hub",label:g.label,r:25,color:g.color,group:g,angle:a,x:0,y:0,vx:0,vy:0};
+    nodes.push(h); byId[h.id]=h;
+    g.items.forEach(it=>{
+      const n={id:it.id,kind:"leaf",label:it.label,r:13,color:g.color,item:it,parent:h,x:0,y:0,vx:0,vy:0};
+      nodes.push(n); byId[n.id]=n;
+    });
+  });
+
+  // Phones: opening a section shows only that section's sub-network.
+  function focus(){return small()&&open.size===1?byId[[...open][0]]:null;}
+  function visible(n){
+    const f=focus();
+    if(f) return n===root||n===f||n.parent===f;
+    return n.kind!=="leaf"||open.has(n.parent.id);
+  }
+  function place(){
+    const f=focus();
+    const rx=W*(small()?0.29:0.27), ry=H*(small()?0.33:0.27);
+    root.r=f?26:(small()?36:44); root.x=0; root.y=f?-H/2+70:0;
+    nodes.forEach(n=>{
+      n.pin=false;
+      if(n.kind==="hub"){n.r=small()?19:25; if(n===f){n.x=0;n.y=-10;} else if(!n.moved||small()){n.x=Math.cos(n.angle)*rx;n.y=Math.sin(n.angle)*ry+10;}}
+      if(n.kind==="leaf") n.r=small()?11:13;
+    });
+    if(f){
+      const kids=nodes.filter(k=>k.parent===f), R=Math.min(125,W*0.32);
+      kids.forEach((k,i)=>{const a=(kids.length===1?90:-20+i*220/(kids.length-1))*Math.PI/180;
+        k.x=f.x+Math.cos(a)*R; k.y=f.y+Math.sin(a)*R; k.vx=k.vy=0; k.pin=true;});
+    }
+  }
+  function edges(){
+    const out=[];
+    nodes.forEach(n=>{
+      if(n.kind==="hub"&&visible(n)) out.push({s:root,t:n,len:0,k:0});
+      if(n.kind==="leaf"&&visible(n)){
+        out.push({s:n.parent,t:n,len:small()?72:88,k:.1});
+        (n.item.links||[]).forEach(id=>{const m=byId[id]; if(m&&visible(m)) out.push({s:n,t:m,len:170,k:.003,cross:true});});
+      }
+    });
+    return out;
+  }
+
+  /* ---------- drawing ---------- */
+  let E=[], alpha=1, raf=null;
+  function build(){
+    place(); E=edges(); gE.innerHTML=""; gN.innerHTML="";
+    E.forEach(e=>{e.el=el("line",{class:"edge"+(e.cross?" cross":"")}); gE.append(e.el);});
+    nodes.filter(visible).forEach(n=>{
+      const g=el("g",{class:"node "+n.kind+(selected===n?" sel":""),tabindex:"0",role:"button",
+        "aria-label":n.kind==="hub"?n.label+(open.has(n.id)?", open":", closed"):(n.item?n.item.title:n.label)});
+      const c=el("circle",{r:n.r}); c.style.fill=n.color; g.append(c);
+      if(n.kind==="root"){
+        const parts=n.label.split(" ");
+        if(focus()){const t=el("text",{class:"in",y:5,style:"font-size:11px"}); t.textContent="Back"; g.append(t);
+          const u=el("text",{y:n.r+15}); u.textContent=n.label; g.append(u);}
+        else parts.forEach((p,i)=>{const t=el("text",{class:"in",y:(i-(parts.length-1)/2)*16+5}); t.textContent=p; g.append(t);});
+      }else{
+        if(n.kind==="hub"){const p=el("text",{class:"plus",y:0}); p.textContent=open.has(n.id)?"–":"+"; g.append(p);}
+        const t=el("text",{y:n.r+15}); t.textContent=n.label; g.append(t);
+      }
+      n.el=g; gN.append(g);
+      g.addEventListener("pointerdown",ev=>startDrag(ev,n));
+      g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();activate(n,true);}});
+    });
+    heat(1);
+  }
+  function draw(){
+    E.forEach(e=>{e.el.setAttribute("x1",e.s.x);e.el.setAttribute("y1",e.s.y);e.el.setAttribute("x2",e.t.x);e.el.setAttribute("y2",e.t.y);});
+    nodes.forEach(n=>{if(visible(n)&&n.el) n.el.setAttribute("transform","translate("+n.x+","+n.y+")");});
+  }
+
+  /* ---------- small force layout ---------- */
+  function tick(){
+    const vis=nodes.filter(visible);
+    for(let i=0;i<vis.length;i++) for(let j=i+1;j<vis.length;j++){
+      const a=vis[i],b=vis[j]; let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
+      if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1;}
+      const d=Math.sqrt(d2), min=a.r+b.r+(small()?30:46);
+      let f=2600/d2; if(d<min) f+=(min-d)*.09;
+      f*=alpha; let fx=dx/d*f, fy=dy/d*f;
+      // labels are wide, not tall: push close neighbours apart vertically
+      if(Math.abs(dx)<(small()?96:84)&&Math.abs(dy)<34&&(a.kind==="leaf"||b.kind==="leaf")){const g=small()?34:26; if(Math.abs(dy)<g) fy+=(dy>=0?1:-1)*(g-Math.abs(dy))*(small()?.4:.1)*alpha;}
+      a.vx-=fx;a.vy-=fy;b.vx+=fx;b.vy+=fy;
+    }
+    E.forEach(e=>{
+      const dx=e.t.x-e.s.x,dy=e.t.y-e.s.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-e.len)*e.k*alpha;
+      const fx=dx/d*f,fy=dy/d*f; e.s.vx+=fx;e.s.vy+=fy;e.t.vx-=fx;e.t.vy-=fy;
+    });
+    const bx=W/2-(small()?50:60), by=H/2-40;
+    vis.forEach(n=>{
+      if(n.fixed||n.drag||n.pin||n.kind==="hub"){n.vx=n.vy=0;return;}
+      const px=n.parent.x*(small()?0.25:1),py=n.parent.y,pd=Math.sqrt(px*px+py*py)||1;   // leaves fan outwards
+      n.vx+=px/pd*1.1*alpha; n.vy+=py/pd*1.1*alpha;
+      n.vx*=.78;n.vy*=.78; n.x+=n.vx;n.y+=n.vy;
+      n.x=Math.max(-bx,Math.min(bx,n.x)); n.y=Math.max(-by+34,Math.min(by-8,n.y));
+    });
+  }
+  function loop(){tick();draw();alpha*=.985; raf=alpha>.02?requestAnimationFrame(loop):null;}
+  function heat(a){alpha=Math.max(alpha,a); if(!raf) raf=requestAnimationFrame(loop);}
+
+  /* ---------- interaction ---------- */
+  let drag=null;
+  function pt(ev){const r=svg.getBoundingClientRect();return{x:(ev.clientX-r.left)-r.width/2,y:(ev.clientY-r.top)-r.height/2};}
+  function startDrag(ev,n){
+    ev.preventDefault(); const p=pt(ev);
+    drag={n,ox:n.x-p.x,oy:n.y-p.y,sx:ev.clientX,sy:ev.clientY,moved:false}; n.drag=true;
+    window.addEventListener("pointermove",onMove); window.addEventListener("pointerup",onUp,{once:true});
+  }
+  function onMove(ev){
+    if(!drag) return;
+    if(Math.abs(ev.clientX-drag.sx)+Math.abs(ev.clientY-drag.sy)>5) drag.moved=true;
+    if(drag.moved&&!drag.n.fixed&&!drag.n.pin&&drag.n!==focus()){drag.n.moved=true; const p=pt(ev); drag.n.x=p.x+drag.ox; drag.n.y=p.y+drag.oy; heat(.5);}
+  }
+  function onUp(){
+    window.removeEventListener("pointermove",onMove);
+    if(!drag) return; const d=drag; drag=null; d.n.drag=false;
+    if(!d.moved) activate(d.n,false);
+  }
+  function activate(n,refocus){
+    if(n.kind==="root"&&focus()) open.clear();
+    if(n.kind==="hub"){
+      if(open.has(n.id)&&selected===n){open.delete(n.id);}
+      else if(!open.has(n.id)){
+        if(small()) open.clear();          // phones: one section open at a time
+        open.add(n.id); spawn(n);
+      }
+    }
+    selected=n; show(n); build(); syncBtn();
+    if(small()&&n.kind==="leaf") panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+    if(refocus&&n.el) n.el.focus();
+  }
+  function spawn(h){
+    const kids=nodes.filter(k=>k.parent===h), a0=Math.atan2(h.y,h.x*(small()?0.25:1));
+    kids.forEach((k,i)=>{const a=a0+(i-(kids.length-1)/2)*.6; k.x=h.x+Math.cos(a)*70; k.y=h.y+Math.sin(a)*70; k.vx=k.vy=0;});
+  }
+  const btn=document.getElementById("toggleAll");
+  function syncBtn(){btn.textContent=open.size===PROFILE.groups.length?"Collapse all":"Expand all";}
+  btn.addEventListener("click",()=>{
+    if(open.size===PROFILE.groups.length) open.clear();
+    else nodes.filter(n=>n.kind==="hub"&&!open.has(n.id)).forEach(h=>{
+      open.add(h.id); spawn(h);
+    });
+    build(); syncBtn();
+  });
+
+  /* ---------- detail panel ---------- */
+  function show(n){
+    let h="";
+    if(n.kind==="root"){
+      h+='<p class="kicker" style="color:var(--accent)">Profile</p><h2>'+esc(PROFILE.name)+"</h2>";
+      h+=PROFILE.summary.map(s=>"<p>"+esc(s)+"</p>").join("");
+      h+='<p class="sub">Open any coloured circle in the network to explore, or download the full CV above.</p>';
+    }else if(n.kind==="hub"){
+      h+='<p class="kicker" style="color:'+n.color+'">'+esc(n.label)+"</p><h2>"+esc(n.label)+"</h2><ul>";
+      h+=n.group.items.map(it=>"<li><strong>"+esc(it.title)+"</strong>"+(it.sub?"<br><span style='color:var(--muted)'>"+esc(it.sub)+"</span>":"")+"</li>").join("")+"</ul>";
+    }else{
+      const it=n.item;
+      h+='<p class="kicker" style="color:'+n.color+'">'+esc(n.parent.label)+"</p><h2>"+esc(it.title)+"</h2>";
+      if(it.sub) h+='<p class="sub">'+esc(it.sub)+"</p>";
+      if(it.points) h+="<ul>"+it.points.map(p=>"<li>"+esc(p)+"</li>").join("")+"</ul>";
+      if(it.chips) h+='<div class="chips">'+it.chips.map(c=>'<span class="chip">'+esc(c)+"</span>").join("")+"</div>";
+    }
+    panel.innerHTML=h; panel.scrollTop=0;
+  }
+
+  /* ---------- sizing ---------- */
+  function resize(){
+    const r=svg.getBoundingClientRect(); W=Math.max(320,r.width); H=Math.max(420,r.height);
+    svg.setAttribute("viewBox",(-W/2)+" "+(-H/2)+" "+W+" "+H);
+    if(small()&&open.size>1){const keep=selected&&selected.kind==="leaf"?selected.parent.id:(selected&&selected.kind==="hub"?selected.id:null); open.clear(); if(keep) open.add(keep);}
+    nodes.filter(n=>n.kind==="hub"&&open.has(n.id)).forEach(spawn);
+    E=edges(); build();
+  }
+  window.addEventListener("resize",resize);
+  selected=root; show(root); resize();
+})();
+</script>
+</body>
+</html>
